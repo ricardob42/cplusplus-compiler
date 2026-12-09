@@ -422,13 +422,13 @@ export class CppEngine {
     const isTypeStart = (t: Token | undefined): boolean => {
       if (!t) return false;
       if (t.type === 'KEYWORD') {
+        if (t.value === 'std' && peek(1)?.value === '::') return true;
         return [
           'int', 'long', 'short', 'float', 'double', 'char', 'bool', 'void',
           'auto', 'string', 'const', 'unsigned', 'signed', 'vector'
         ].includes(String(t.value));
       }
       if (t.type === 'IDENT' && structs.has(String(t.value))) return true;
-      if (t.type === 'KEYWORD' && t.value === 'std' && peek(1)?.value === '::') return true;
       return false;
     };
 

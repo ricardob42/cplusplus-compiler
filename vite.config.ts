@@ -49,7 +49,7 @@ export default defineConfig({
             urlPattern: ({ request }) => request.mode === 'navigate',
             handler: 'NetworkFirst',
             options: {
-              cacheName: 'cpp-studio-pages-v3',
+              cacheName: 'cpp-studio-pages-v4',
               networkTimeoutSeconds: 3,
               expiration: {
                 maxEntries: 10,
@@ -64,7 +64,7 @@ export default defineConfig({
               request.destination === 'worker',
             handler: 'StaleWhileRevalidate',
             options: {
-              cacheName: 'cpp-studio-assets-v3',
+              cacheName: 'cpp-studio-assets-v4',
               expiration: {
                 maxEntries: 60,
                 maxAgeSeconds: 60 * 60 * 24 * 30
@@ -75,7 +75,7 @@ export default defineConfig({
             urlPattern: ({ request }) => request.destination === 'image',
             handler: 'CacheFirst',
             options: {
-              cacheName: 'cpp-studio-images-v3',
+              cacheName: 'cpp-studio-images-v4',
               expiration: {
                 maxEntries: 30,
                 maxAgeSeconds: 60 * 60 * 24 * 60
@@ -86,7 +86,7 @@ export default defineConfig({
             urlPattern: ({ request }) => request.destination === 'font',
             handler: 'CacheFirst',
             options: {
-              cacheName: 'cpp-studio-fonts-v3',
+              cacheName: 'cpp-studio-fonts-v4',
               expiration: {
                 maxEntries: 20,
                 maxAgeSeconds: 60 * 60 * 24 * 365

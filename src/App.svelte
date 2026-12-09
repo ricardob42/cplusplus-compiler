@@ -13,7 +13,7 @@
   } from './lib/types';
   import CppWorker from './lib/workers/cppWorker?worker';
 
-  const STORAGE_KEY = 'cpp_svelte_files_v3';
+  const STORAGE_KEY = 'cpp_svelte_files_v4';
 
   function loadInitialFiles(): Record<string, string> {
     try {
