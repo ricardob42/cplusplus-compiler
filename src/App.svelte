@@ -7,13 +7,14 @@
   import type {
     LogClass,
     LogEntry,
+    MobileViewTab,
     TemplateKey,
     WorkerInboundMessage,
     WorkerOutboundMessage
   } from './lib/types';
   import CppWorker from './lib/workers/cppWorker?worker';
 
-  const STORAGE_KEY = 'cpp_svelte_files_v4';
+  const STORAGE_KEY = 'cpp_svelte_files_v5';
 
   function loadInitialFiles(): Record<string, string> {
     try {
@@ -38,6 +39,9 @@
   let isRunning = $state<boolean>(false);
   let waitingInput = $state<boolean>(false);
   let logs = $state<LogEntry[]>([]);
+  let mobileTab = $state<MobileViewTab>('editor');
+  let hasUnreadOutput = $state<boolean>(false);
+  let hasError = $state<boolean>(false);
 
   let logSeq = 0;
   let worker: Worker | null = null;
@@ -79,7 +83,17 @@
     };
   });
 
+  function switchMobileTab(tab: MobileViewTab): void {
+    mobileTab = tab;
+    if (tab === 'terminal') {
+      hasUnreadOutput = false;
+    }
+  }
+
   function pushLog(text: string, cls: LogClass = ''): void {
+    if (mobileTab !== 'terminal') {
+      hasUnreadOutput = true;
+    }
     if (cls === '' && logs.length > 0 && logs[logs.length - 1].cls === '') {
       const updated = logs.slice();
       updated[updated.length - 1] = {
@@ -117,6 +131,8 @@
           break;
         case 'STDIN_REQUEST':
           waitingInput = true;
+          mobileTab = 'terminal';
+          hasUnreadOutput = false;
           break;
         case 'DONE':
           waitingInput = false;
@@ -126,6 +142,9 @@
         case 'ERROR': {
           waitingInput = false;
           isRunning = false;
+          hasError = true;
+          mobileTab = 'terminal';
+          hasUnreadOutput = false;
           const label = msg.kind === 'compile' ? 'Error de compilación' : 'Error en ejecución';
           pushLog(`\n[${label} en línea ${msg.line}]: ${msg.message}\n`, 'log-err');
           break;
@@ -136,6 +155,8 @@
     w.onerror = (err: ErrorEvent): void => {
       waitingInput = false;
       isRunning = false;
+      hasError = true;
+      mobileTab = 'terminal';
       pushLog(`\n[Fallo crítico en Web Worker]: ${err.message || 'Error desconocido'}\n`, 'log-err');
       disposeWorker();
     };
@@ -158,6 +179,7 @@
       files = { ...files, [name]: TEMPLATES.hello };
     }
     activeFile = name;
+    switchMobileTab('editor');
   }
 
   function handleDeleteFile(): void {
@@ -170,10 +192,13 @@
 
   function handleSelectTemplate(key: TemplateKey): void {
     files = { ...files, [activeFile]: TEMPLATES[key] };
+    switchMobileTab('editor');
   }
 
   function handleClearConsole(): void {
     logs = [];
+    hasError = false;
+    hasUnreadOutput = false;
   }
 
   function handleSubmitInput(val: string): void {
@@ -187,7 +212,9 @@
     if (isRunning) return;
     logs = [];
     waitingInput = false;
+    hasError = false;
     isRunning = true;
+    switchMobileTab('terminal');
 
     pushLog(`[Compilando ${activeFile} en hilo persistente...]\n`, 'log-sys');
     postToWorker({ type: 'RUN', code: currentCode });
@@ -213,7 +240,10 @@
   {isRunning}
   needRefresh={$needRefresh}
   offlineReady={$offlineReady}
-  onSelectFile={(name) => (activeFile = name)}
+  onSelectFile={(name) => {
+    activeFile = name;
+    switchMobileTab('editor');
+  }}
   onCreateFile={handleCreateFile}
   onDeleteFile={handleDeleteFile}
   onSelectTemplate={handleSelectTemplate}
@@ -222,21 +252,56 @@
   onApplyUpdate={handleApplyUpdate}
 />
 
+<nav class="mobile-tabs" aria-label="Vista móvil">
+  <button
+    type="button"
+    class="tab-btn"
+    class:active={mobileTab === 'editor'}
+    onclick={() => switchMobileTab('editor')}
+  >
+    Editor ({activeFile})
+  </button>
+  <button
+    type="button"
+    class="tab-btn"
+    class:active={mobileTab === 'terminal'}
+    class:alert={waitingInput || hasError}
+    onclick={() => switchMobileTab('terminal')}
+  >
+    Consola
+    {#if waitingInput}
+      <span class="tab-badge badge-cin">cin</span>
+    {:else if hasError}
+      <span class="tab-badge badge-err">!</span>
+    {:else if hasUnreadOutput}
+      <span class="tab-badge badge-dot"></span>
+    {/if}
+  </button>
+</nav>
+
 <main class="workspace">
-  <CodeEditor
-    code={currentCode}
-    onChange={handleCodeChange}
-    onRunShortcut={handleRun}
-  />
-  <TerminalPane
-    {logs}
-    {waitingInput}
-    onClear={handleClearConsole}
-    onSubmitInput={handleSubmitInput}
-  />
+  <div class="pane-slot" class:mobile-hidden={mobileTab !== 'editor'}>
+    <CodeEditor
+      code={currentCode}
+      onChange={handleCodeChange}
+      onRunShortcut={handleRun}
+    />
+  </div>
+  <div class="pane-slot" class:mobile-hidden={mobileTab !== 'terminal'}>
+    <TerminalPane
+      {logs}
+      {waitingInput}
+      onClear={handleClearConsole}
+      onSubmitInput={handleSubmitInput}
+    />
+  </div>
 </main>
 
 <style>
+  .mobile-tabs {
+    display: none;
+  }
+
   .workspace {
     flex: 1;
     display: grid;
@@ -244,10 +309,85 @@
     min-height: 0;
   }
 
+  .pane-slot {
+    min-height: 0;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+
   @media (max-width: 820px) {
+    .mobile-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--bg-panel);
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .tab-btn {
+      border: none;
+      border-radius: 0;
+      border-bottom: 2px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 13px;
+      min-height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .tab-btn.active {
+      color: var(--text-main);
+      border-bottom-color: var(--accent);
+      background: var(--bg-root);
+    }
+
+    .tab-btn.alert {
+      color: var(--amber);
+    }
+
+    .tab-badge {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      padding: 1px 5px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .badge-cin {
+      background: var(--amber);
+      color: #0d1117;
+    }
+
+    .badge-err {
+      background: var(--red);
+      color: #ffffff;
+    }
+
+    .badge-dot {
+      width: 7px;
+      height: 7px;
+      padding: 0;
+      background: #3fb950;
+    }
+
     .workspace {
-      grid-template-columns: 1fr;
-      grid-template-rows: 1.2fr 1fr;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+
+    .pane-slot {
+      flex: 1;
+      min-height: 0;
+    }
+
+    .pane-slot.mobile-hidden {
+      display: none;
     }
   }
 </style>

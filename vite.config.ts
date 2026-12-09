@@ -11,7 +11,7 @@ export default defineConfig({
       manifest: {
         name: 'C++ Studio Offline',
         short_name: 'C++ Studio',
-        description: 'IDE y compilador C++17 offline en TypeScript estricto, Svelte 5 y Vite.',
+        description: 'IDE y compilador C++17 offline adaptable a escritorio y móvil con Svelte 5, Vite y TypeScript.',
         theme_color: '#0d1117',
         background_color: '#0d1117',
         display: 'standalone',
@@ -49,7 +49,7 @@ export default defineConfig({
             urlPattern: ({ request }) => request.mode === 'navigate',
             handler: 'NetworkFirst',
             options: {
-              cacheName: 'cpp-studio-pages-v4',
+              cacheName: 'cpp-studio-pages-v5',
               networkTimeoutSeconds: 3,
               expiration: {
                 maxEntries: 10,
@@ -64,7 +64,7 @@ export default defineConfig({
               request.destination === 'worker',
             handler: 'StaleWhileRevalidate',
             options: {
-              cacheName: 'cpp-studio-assets-v4',
+              cacheName: 'cpp-studio-assets-v5',
               expiration: {
                 maxEntries: 60,
                 maxAgeSeconds: 60 * 60 * 24 * 30
@@ -75,7 +75,7 @@ export default defineConfig({
             urlPattern: ({ request }) => request.destination === 'image',
             handler: 'CacheFirst',
             options: {
-              cacheName: 'cpp-studio-images-v4',
+              cacheName: 'cpp-studio-images-v5',
               expiration: {
                 maxEntries: 30,
                 maxAgeSeconds: 60 * 60 * 24 * 60
@@ -86,7 +86,7 @@ export default defineConfig({
             urlPattern: ({ request }) => request.destination === 'font',
             handler: 'CacheFirst',
             options: {
-              cacheName: 'cpp-studio-fonts-v4',
+              cacheName: 'cpp-studio-fonts-v5',
               expiration: {
                 maxEntries: 20,
                 maxAgeSeconds: 60 * 60 * 24 * 365

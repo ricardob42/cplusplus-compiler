@@ -22,6 +22,9 @@
     { label: ';', value: ';' },
     { label: '(', value: '(' },
     { label: ')', value: ')' },
+    { label: '<<', value: '<< ' },
+    { label: '>>', value: '>> ' },
+    { label: '=', value: ' = ' },
     { label: '<', value: '<' },
     { label: '>', value: '>' },
     { label: '&', value: '&' },
@@ -64,6 +67,19 @@
     if (e.key === 'Tab') {
       e.preventDefault();
       insertText('    ');
+    } else if (e.key === 'Enter' && !e.ctrlKey && !e.metaKey) {
+      if (!textareaEl) return;
+      const start = textareaEl.selectionStart;
+      const before = code.slice(0, start);
+      const lineStart = before.lastIndexOf('\n') + 1;
+      const currentLine = before.slice(lineStart);
+      const indentMatch = currentLine.match(/^(\s*)/);
+      const baseIndent = indentMatch ? indentMatch[1] : '';
+      const extraIndent = currentLine.trimEnd().endsWith('{') ? '    ' : '';
+      if (baseIndent.length > 0 || extraIndent.length > 0) {
+        e.preventDefault();
+        insertText('\n' + baseIndent + extraIndent);
+      }
     } else if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
       e.preventDefault();
       onRunShortcut?.();
@@ -88,7 +104,7 @@
     ></textarea>
   </div>
 
-  <div class="symbol-bar">
+  <div class="symbol-bar" role="toolbar" aria-label="Símbolos rápidos C++">
     {#each SYMBOLS as sym (sym.label)}
       <button type="button" onclick={() => insertText(sym.value)}>
         {sym.label}
@@ -103,6 +119,7 @@
     flex-direction: column;
     border-right: 1px solid var(--border);
     min-height: 0;
+    height: 100%;
   }
 
   .editor-container {
@@ -111,6 +128,7 @@
     position: relative;
     overflow: hidden;
     background: var(--bg-root);
+    min-height: 0;
   }
 
   .line-numbers {
@@ -125,6 +143,7 @@
     border-right: 1px solid var(--border);
     user-select: none;
     overflow: hidden;
+    flex-shrink: 0;
   }
 
   .code-editor {
@@ -143,28 +162,54 @@
     tab-size: 4;
     white-space: pre;
     overflow: auto;
+    -webkit-overflow-scrolling: touch;
   }
 
   .symbol-bar {
     display: flex;
     overflow-x: auto;
-    gap: 4px;
+    gap: 5px;
     padding: 6px 8px;
     background: var(--bg-panel);
     border-top: 1px solid var(--border);
+    flex-shrink: 0;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .symbol-bar::-webkit-scrollbar {
+    display: none;
   }
 
   .symbol-bar button {
     font-family: var(--font-mono);
-    padding: 5px 10px;
-    min-width: 34px;
+    padding: 6px 11px;
+    min-width: 38px;
     background: var(--bg-root);
+    flex-shrink: 0;
   }
 
   @media (max-width: 820px) {
     .editor-pane {
       border-right: none;
-      border-bottom: 1px solid var(--border);
+    }
+
+    .line-numbers {
+      width: 34px;
+      padding: 10px 4px;
+      font-size: 13px;
+    }
+
+    .code-editor {
+      padding: 10px 8px;
+      font-size: 13.5px;
+    }
+
+    .symbol-bar button {
+      min-width: 42px;
+      min-height: 40px;
+      padding: 6px 12px;
+      font-size: 14px;
     }
   }
 </style>

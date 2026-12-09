@@ -38,7 +38,7 @@
 
 <section class="terminal-pane">
   <div class="terminal-header">
-    <span>CONSOLA DE SALIDA / ENTRADA ESTÁNDAR (stdin)</span>
+    <span>CONSOLA / ENTRADA ESTÁNDAR (stdin)</span>
     <button type="button" class="btn-small" onclick={onClear}>Limpiar</button>
   </div>
 
@@ -54,7 +54,8 @@
       bind:this={inputEl}
       bind:value={inputVal}
       type="text"
-      placeholder={waitingInput ? 'Esperando entrada para std::cin...' : 'Entrada estándar (stdin)...'}
+      enterkeyhint="send"
+      placeholder={waitingInput ? 'Escribe el dato para std::cin...' : 'Entrada estándar (stdin)...'}
       autocomplete="off"
     />
     <button type="submit" class="btn-small" disabled={!waitingInput}>Enviar</button>
@@ -67,6 +68,7 @@
     flex-direction: column;
     background: var(--bg-input);
     min-height: 0;
+    height: 100%;
   }
 
   .terminal-header {
@@ -80,10 +82,11 @@
     color: var(--text-muted);
     background: var(--bg-panel);
     border-bottom: 1px solid var(--border);
+    flex-shrink: 0;
   }
 
   .btn-small {
-    padding: 3px 8px;
+    padding: 4px 10px;
     font-size: 12px;
   }
 
@@ -96,6 +99,7 @@
     overflow-y: auto;
     white-space: pre-wrap;
     word-break: break-word;
+    -webkit-overflow-scrolling: touch;
   }
 
   .log-sys { color: #58a6ff; }
@@ -110,10 +114,12 @@
     padding: 8px;
     background: var(--bg-panel);
     border-top: 1px solid var(--border);
+    flex-shrink: 0;
   }
 
   .stdin-bar.waiting {
     border-top: 2px solid var(--amber);
+    background: #1c1912;
   }
 
   .prompt {
@@ -124,7 +130,20 @@
 
   input {
     flex: 1;
+    min-width: 0;
     font-family: var(--font-mono);
     background: var(--bg-input);
+  }
+
+  @media (max-width: 820px) {
+    .btn-small {
+      min-height: 36px;
+      font-size: 13px;
+    }
+
+    input {
+      min-height: 40px;
+      font-size: 16px;
+    }
   }
 </style>

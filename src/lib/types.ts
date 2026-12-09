@@ -8,6 +8,8 @@ export interface LogEntry {
 
 export type TemplateKey = 'hello' | 'poo' | 'vectors' | 'pointers';
 
+export type MobileViewTab = 'editor' | 'terminal';
+
 export type WorkerInboundMessage =
   | { type: 'RUN'; code: string }
   | { type: 'STDIN_RESPONSE'; value: string };
