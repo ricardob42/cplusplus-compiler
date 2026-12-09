@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="96" fill="#0d1117"/>
+  <rect x="24" y="24" width="464" height="464" rx="76" fill="none" stroke="#30363d" stroke-width="12"/>
+  <text x="256" y="305" font-family="monospace" font-size="185" font-weight="bold" fill="#58a6ff" text-anchor="middle">C++</text>
+</svg>
