@@ -1,6 +1,14 @@
 import type { TemplateKey } from './types';
 
-export const TEMPLATES: Record<TemplateKey, string> = {
+export const DEFAULT_NEW_FILE_TEMPLATE = `#include <iostream>
+using namespace std;
+
+int main() {
+    cout << "Listo para programar en C++17" << endl;
+    return 0;
+}`;
+
+export const PRESET_TEMPLATES: Record<Exclude<TemplateKey, 'custom'>, string> = {
   hello: `#include <iostream>
 #include <string>
 using namespace std;
@@ -14,7 +22,7 @@ int main() {
     cout << "Ingresa tu edad: ";
     cin >> edad;
 
-    cout << "\\nHola, " << nombre << ". En 5 anos tendras " << (edad + 5) << " anos." << endl;
+    cout << "\nHola, " << nombre << ". En 5 anos tendras " << (edad + 5) << " anos." << endl;
     return 0;
 }`,
   poo: `#include <iostream>
@@ -38,7 +46,7 @@ public:
     }
 
     void mostrarEstado() {
-        cout << "Nodo [" << identificador << "] -> Carga: " << cargaActual << "%" << endl;
+        cout << "Nodo [" << identificador << "] - Carga: " << cargaActual << "%" << endl;
     }
 };
 
@@ -80,10 +88,10 @@ int main() {
     int x = 10, y = 99;
     int* ptr = &x;
 
-    cout << "Antes -> x: " << x << ", y: " << y << ", *ptr: " << *ptr << endl;
+    cout << "Antes - x: " << x << ", y: " << y << ", *ptr: " << *ptr << endl;
     intercambiar(x, y);
     *ptr += 5;
-    cout << "Despues -> x: " << x << ", y: " << y << endl;
+    cout << "Despues - x: " << x << ", y: " << y << endl;
     return 0;
 }`
 };

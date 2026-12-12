@@ -6,9 +6,41 @@ export interface LogEntry {
   cls: LogClass;
 }
 
-export type TemplateKey = 'hello' | 'poo' | 'vectors' | 'pointers';
+export type TemplateKey = 'custom' | 'hello' | 'poo' | 'vectors' | 'pointers';
 
-export type MobileViewTab = 'editor' | 'terminal';
+export type MobileViewTab = 'editor' | 'terminal' | 'guide';
+
+export type DesktopRightTab = 'terminal' | 'guide';
+
+export interface ActiveErrorInfo {
+  kind: 'compile' | 'runtime';
+  line: number;
+  message: string;
+}
+
+export type ErrorCategory = 'sintaxis' | 'variables' | 'arreglos' | 'poo' | 'ejecucion';
+
+export interface ErrorGuideEntry {
+  id: string;
+  category: ErrorCategory;
+  title: string;
+  pattern: RegExp;
+  typicalError: string;
+  cause: string;
+  solutionSteps: string[];
+  badCode: string;
+  fixedCode: string;
+}
+
+export type CompletionKind = 'keyword' | 'type' | 'std' | 'snippet' | 'local';
+
+export interface AutocompleteItem {
+  label: string;
+  insertText: string;
+  cursorOffset?: number;
+  kind: CompletionKind;
+  detail: string;
+}
 
 export type WorkerInboundMessage =
   | { type: 'RUN'; code: string }

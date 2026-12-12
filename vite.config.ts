@@ -9,11 +9,11 @@ export default defineConfig({
       registerType: 'prompt',
       includeAssets: ['icon.svg', 'pwa-192x192.png', 'pwa-512x512.png'],
       manifest: {
-        name: 'C++ Studio Offline',
+        name: 'C++ Studio Offline v6',
         short_name: 'C++ Studio',
-        description: 'IDE y compilador C++17 offline adaptable a escritorio y móvil con Svelte 5, Vite y TypeScript.',
-        theme_color: '#0d1117',
-        background_color: '#0d1117',
+        description: 'IDE y compilador C++17 offline con autocompletado, guia de errores y soporte movil.',
+        theme_color: '#0b0f17',
+        background_color: '#0b0f17',
         display: 'standalone',
         orientation: 'any',
         start_url: '/',
@@ -49,7 +49,7 @@ export default defineConfig({
             urlPattern: ({ request }) => request.mode === 'navigate',
             handler: 'NetworkFirst',
             options: {
-              cacheName: 'cpp-studio-pages-v5',
+              cacheName: 'cpp-studio-pages-v6',
               networkTimeoutSeconds: 3,
               expiration: {
                 maxEntries: 10,
@@ -64,7 +64,7 @@ export default defineConfig({
               request.destination === 'worker',
             handler: 'StaleWhileRevalidate',
             options: {
-              cacheName: 'cpp-studio-assets-v5',
+              cacheName: 'cpp-studio-assets-v6',
               expiration: {
                 maxEntries: 60,
                 maxAgeSeconds: 60 * 60 * 24 * 30
@@ -75,7 +75,7 @@ export default defineConfig({
             urlPattern: ({ request }) => request.destination === 'image',
             handler: 'CacheFirst',
             options: {
-              cacheName: 'cpp-studio-images-v5',
+              cacheName: 'cpp-studio-images-v6',
               expiration: {
                 maxEntries: 30,
                 maxAgeSeconds: 60 * 60 * 24 * 60
@@ -86,7 +86,7 @@ export default defineConfig({
             urlPattern: ({ request }) => request.destination === 'font',
             handler: 'CacheFirst',
             options: {
-              cacheName: 'cpp-studio-fonts-v5',
+              cacheName: 'cpp-studio-fonts-v6',
               expiration: {
                 maxEntries: 20,
                 maxAgeSeconds: 60 * 60 * 24 * 365
