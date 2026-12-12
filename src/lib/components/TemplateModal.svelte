@@ -10,6 +10,7 @@
 
   let { open, templateCode, onSave, onClose }: Props = $props();
 
+  // svelte-ignore state_referenced_locally
   let draft = $state<string>(templateCode);
 
   $effect(() => {

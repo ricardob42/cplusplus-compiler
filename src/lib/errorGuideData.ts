@@ -138,7 +138,7 @@ public:
       'Falta una comilla doble " al final de un texto en cout, o usaste comillas simples para varios caracteres (las comillas simples son solo para un char).',
     solutionSteps: [
       'Usa comillas dobles "Texto" para cadenas de texto.',
-      'Usa comillas simples solo para un unico caracter, por ejemplo 'A'.',
+      "Usa comillas simples solo para un unico caracter, por ejemplo 'A'.",
       'Si necesitas escribir comillas dentro de un texto, escapalas con \".'
     ],
     badCode: `cout << "Hola mundo << endl;`,

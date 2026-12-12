@@ -162,9 +162,7 @@
 
       switch (msg.type) {
         case 'COMPILED':
-          pushLog('[Compilacion exitosa. Ejecutando programa...]
-
-', 'log-ok');
+          pushLog('[Compilacion exitosa. Ejecutando programa...]\n\n', 'log-ok');
           break;
         case 'STDOUT':
           pushLog(msg.text, '');
@@ -298,8 +296,7 @@
   function handleSubmitInput(val: string): void {
     if (!waitingInput || !worker) return;
     waitingInput = false;
-    pushLog(val + '
-', 'log-in');
+    pushLog(val + '\n', 'log-in');
     postToWorker({ type: 'STDIN_RESPONSE', value: val });
   }
 
@@ -322,9 +319,7 @@
     disposeWorker();
     waitingInput = false;
     isRunning = false;
-    pushLog('
-[Ejecucion terminada forzadamente (Web Worker reiniciado)]
-', 'log-err');
+    pushLog('\n[Ejecucion terminada forzadamente (Web Worker reiniciado)]\n', 'log-err');
   }
 
   function handleApplyUpdate(): void {

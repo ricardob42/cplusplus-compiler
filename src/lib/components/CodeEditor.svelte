@@ -87,8 +87,7 @@
     { label: '→', ariaLabel: 'Mover derecha', action: 'nav', dir: 'right' }
   ];
 
-  let lineCount = $derived(Math.max(1, code.split('
-').length));
+  let lineCount = $derived(Math.max(1, code.split('\n').length));
   let lineNumbersArray = $derived.by(() =>
     Array.from({ length: lineCount }, (_, idx) => idx + 1)
   );
@@ -142,8 +141,7 @@
   $effect(() => {
     if (focusLineRequest && textareaEl) {
       const targetLine = Math.max(1, Math.min(focusLineRequest.line, lineCount));
-      const lines = code.split('
-');
+      const lines = code.split('\n');
       let pos = 0;
       for (let i = 0; i < targetLine - 1; i++) {
         pos += lines[i].length + 1;
@@ -167,8 +165,7 @@
     const pos = textareaEl.selectionStart ?? 0;
     caretIndex = pos;
     const before = code.slice(0, pos);
-    activeLine = before.split('
-').length;
+    activeLine = before.split('\n').length;
   }
 
   function syncScroll(): void {
@@ -180,8 +177,7 @@
   function commitCodeChange(nextValue: string, nextCaret: number): void {
     onChange(nextValue);
     caretIndex = nextCaret;
-    activeLine = nextValue.slice(0, nextCaret).split('
-').length;
+    activeLine = nextValue.slice(0, nextCaret).split('\n').length;
     requestAnimationFrame(() => {
       if (!textareaEl) return;
       textareaEl.focus();
@@ -263,13 +259,10 @@
     } else if (dir === 'right') {
       targetPos = Math.min(code.length, pos + 1);
     } else {
-      const lines = code.split('
-');
+      const lines = code.split('\n');
       const before = code.slice(0, pos);
-      const lineIdx = before.split('
-').length - 1;
-      const col = pos - (before.lastIndexOf('
-') + 1);
+      const lineIdx = before.split('\n').length - 1;
+      const col = pos - (before.lastIndexOf('\n') + 1);
 
       if (dir === 'up' && lineIdx > 0) {
         let prevStart = 0;
@@ -324,8 +317,7 @@
     dismissedPrefix = null;
     onChange(target.value);
     caretIndex = target.selectionStart ?? 0;
-    activeLine = target.value.slice(0, caretIndex).split('
-').length;
+    activeLine = target.value.slice(0, caretIndex).split('\n').length;
     syncScroll();
   }
 
@@ -370,16 +362,14 @@
       if (!textareaEl) return;
       const start = textareaEl.selectionStart;
       const before = code.slice(0, start);
-      const lineStart = before.lastIndexOf('
-') + 1;
+      const lineStart = before.lastIndexOf('\n') + 1;
       const currentLine = before.slice(lineStart);
       const indentMatch = currentLine.match(/^(\s*)/);
       const baseIndent = indentMatch ? indentMatch[1] : '';
       const extraIndent = currentLine.trimEnd().endsWith('{') ? '    ' : '';
       if (baseIndent.length > 0 || extraIndent.length > 0) {
         e.preventDefault();
-        insertPlainText('
-' + baseIndent + extraIndent);
+        insertPlainText('\n' + baseIndent + extraIndent);
       }
     } else if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
       e.preventDefault();

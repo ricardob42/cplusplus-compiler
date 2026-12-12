@@ -22,90 +22,63 @@ export const CPP_COMPLETIONS: readonly AutocompleteItem[] = [
   },
   {
     label: 'main',
-    insertText: 'int main() {
-    
-    return 0;
-}',
+    insertText: 'int main() {\n    \n    return 0;\n}',
     cursorOffset: 18,
     kind: 'snippet',
     detail: 'Funcion principal int main()'
   },
   {
     label: 'for',
-    insertText: 'for (int i = 0; i < n; i++) {
-    
-}',
+    insertText: 'for (int i = 0; i < n; i++) {\n    \n}',
     cursorOffset: 34,
     kind: 'snippet',
     detail: 'Bucle for indexado'
   },
   {
     label: 'forr',
-    insertText: 'for (auto item : coleccion) {
-    
-}',
+    insertText: 'for (auto item : coleccion) {\n    \n}',
     cursorOffset: 34,
     kind: 'snippet',
     detail: 'Bucle for basado en rango'
   },
   {
     label: 'while',
-    insertText: 'while () {
-    
-}',
+    insertText: 'while () {\n    \n}',
     cursorOffset: 7,
     kind: 'snippet',
     detail: 'Bucle condicional while'
   },
   {
     label: 'dowhile',
-    insertText: 'do {
-    
-} while ();',
+    insertText: 'do {\n    \n} while ();',
     cursorOffset: 9,
     kind: 'snippet',
     detail: 'Bucle do-while'
   },
   {
     label: 'if',
-    insertText: 'if () {
-    
-}',
+    insertText: 'if () {\n    \n}',
     cursorOffset: 4,
     kind: 'snippet',
     detail: 'Condicional if'
   },
   {
     label: 'ifelse',
-    insertText: 'if () {
-    
-} else {
-    
-}',
+    insertText: 'if () {\n    \n} else {\n    \n}',
     cursorOffset: 4,
     kind: 'snippet',
     detail: 'Condicional if / else'
   },
   {
     label: 'switch',
-    insertText: 'switch () {
-    case 1:
-        break;
-    default:
-        break;
-}',
+    insertText: 'switch () {\n    case 1:\n        break;\n    default:\n        break;\n}',
     cursorOffset: 8,
     kind: 'snippet',
     detail: 'Selector multiple switch'
   },
   {
     label: 'class',
-    insertText: 'class Nombre {
-private:
-    
-public:
-    
-};',
+    insertText: 'class Nombre {\nprivate:\n    \npublic:\n    \n};',
     cursorOffset: 6,
     kind: 'snippet',
     detail: 'Definicion de clase POO'
@@ -255,15 +228,13 @@ public:
   },
   {
     label: 'public:',
-    insertText: 'public:
-    ',
+    insertText: 'public:\n    ',
     kind: 'keyword',
     detail: 'Seccion publica de una clase'
   },
   {
     label: 'private:',
-    insertText: 'private:
-    ',
+    insertText: 'private:\n    ',
     kind: 'keyword',
     detail: 'Seccion privada de una clase'
   },
